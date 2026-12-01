@@ -1,0 +1,16 @@
+# Overlay for the executable-state agent. Combine with a full config, e.g.
+#   mini-extra swebench -c swebench.yaml -c xstate.yaml ...
+agent:
+  agent_class: xstate
+  xstate:
+    min_window_tokens: 20000
+    state_budget_tokens: 8000
+    working_set_budget_tokens: 3500
+    diff_budget_tokens: 2500
+    keep_recent_turns: 2
+    cache_hit_price: 0.1
+    min_interval: 4
+    max_interval: 40
+    ambient_verify: true
+    ambient_verify_max_seconds: 30
+    program_timeout: 300
